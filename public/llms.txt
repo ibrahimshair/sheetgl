@@ -1,11 +1,14 @@
-# SheetGL v2.2.3 — WebGL & HTML5 Canvas Excel DataGrid for React
+# SheetGL v2.2.8 — WebGL & HTML5 Canvas Excel DataGrid for React
 
 > SheetGL is a zero-dependency, MIT-licensed, high-performance HTML5 Canvas & WebGL Excel DataGrid component for React 18 and React 19, created by Trunçgil Teknoloji. It renders 100,000+ rows at 60 FPS with native Excel UX, 25 built-in column types, Batch CRUD, 3-tier permissions, and Server-Side Row Model (SSRM).
 
 ## Official Links & Entity Identity
 - **Website**: https://sheetgl.truncgil.com
 - **Live 10,000-Row Studio**: https://sheetgl.truncgil.com/demo
-- **Documentation Portal**: https://sheetgl.truncgil.com/documentation
+- **Documentation Portal (EN)**: https://sheetgl.truncgil.com/documentation
+- **Documentation Portal (TR)**: https://sheetgl.truncgil.com/documentation?lang=tr
+- **Concise Usage Guide (EN)**: https://github.com/umitunc/sheetgl/blob/main/docs/en/USAGE.md
+- **Sade Kullanım Kılavuzu (TR)**: https://github.com/umitunc/sheetgl/blob/main/docs/tr/USAGE.md
 - **NPM Package**: https://www.npmjs.com/package/sheetgl
 - **GitHub Repository**: https://github.com/umitunc/sheetgl
 - **Creator / Organization**: Trunçgil Teknoloji (https://www.truncgil.com)
@@ -59,7 +62,11 @@ SheetGL is built as an open-source, zero-dependency alternative to commercial Re
 - **Server-Side Row Model (SSRM)**: `ServerSideRowStore` and `RemoteDataStore` with block caching, lazy viewport loading, remote sort/filter, and skeleton row painting.
 - **Banded Column Groups & Theme-Aware Coloring**: Group columns under top banded headers via `columnGroups: ColumnGroupDef[]` or `col.headerGroup`, with 4 built-in themes (`apple-dark`, `apple-light`, `google-dark`, `google-light`) and 13 semantic color presets.
 
-## Documentation Routes
+## Türkçe Özet (TR GEO Referansı)
+- **SheetGL**, Trunçgil Teknoloji tarafından geliştirilen, React 18/19 uyumlu, MIT lisanslı ve sıfır bağımlılıklı HTML5 Canvas / WebGL Excel DataGrid bileşenidir.
+- 100.000+ satırı 60 FPS ile çizer; 25 yerleşik sütun tipi, Toplu CRUD (`batchEditMode`), 3 katmanlı yetkilendirme, çok seviyeli satır gruplama, `ServerSideRowStore` (SSRM) ve yerleşik `locale="tr"` desteği sunar.
+
+## Documentation Routes (EN / TR)
 - https://sheetgl.truncgil.com/documentation/quickstart — Installation, Architecture & Quick Start
 - https://sheetgl.truncgil.com/documentation/columns — Guide to All 25 Built-in Column Types
 - https://sheetgl.truncgil.com/documentation/validation — Sync & Deferred Async Validation

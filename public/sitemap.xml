@@ -5,7 +5,8 @@
     <loc>https://sheetgl.truncgil.com/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://sheetgl.truncgil.com/" />
     <xhtml:link rel="alternate" hreflang="tr" href="https://sheetgl.truncgil.com/?lang=tr" />
-    <lastmod>2026-11-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sheetgl.truncgil.com/" />
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -13,7 +14,8 @@
     <loc>https://sheetgl.truncgil.com/demo</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://sheetgl.truncgil.com/demo" />
     <xhtml:link rel="alternate" hreflang="tr" href="https://sheetgl.truncgil.com/demo?lang=tr" />
-    <lastmod>2026-11-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sheetgl.truncgil.com/demo" />
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -21,73 +23,107 @@
     <loc>https://sheetgl.truncgil.com/documentation</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://sheetgl.truncgil.com/documentation" />
     <xhtml:link rel="alternate" hreflang="tr" href="https://sheetgl.truncgil.com/documentation?lang=tr" />
-    <lastmod>2026-11-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sheetgl.truncgil.com/documentation" />
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://sheetgl.truncgil.com/documentation/quickstart</loc>
-    <lastmod>2026-11-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sheetgl.truncgil.com/documentation/quickstart" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://sheetgl.truncgil.com/documentation/quickstart?lang=tr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sheetgl.truncgil.com/documentation/quickstart" />
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://sheetgl.truncgil.com/documentation/columns</loc>
-    <lastmod>2026-11-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sheetgl.truncgil.com/documentation/columns" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://sheetgl.truncgil.com/documentation/columns?lang=tr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sheetgl.truncgil.com/documentation/columns" />
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://sheetgl.truncgil.com/documentation/validation</loc>
-    <lastmod>2026-11-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sheetgl.truncgil.com/documentation/validation" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://sheetgl.truncgil.com/documentation/validation?lang=tr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sheetgl.truncgil.com/documentation/validation" />
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://sheetgl.truncgil.com/documentation/permissions</loc>
-    <lastmod>2026-11-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sheetgl.truncgil.com/documentation/permissions" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://sheetgl.truncgil.com/documentation/permissions?lang=tr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sheetgl.truncgil.com/documentation/permissions" />
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://sheetgl.truncgil.com/documentation/events</loc>
-    <lastmod>2026-11-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sheetgl.truncgil.com/documentation/events" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://sheetgl.truncgil.com/documentation/events?lang=tr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sheetgl.truncgil.com/documentation/events" />
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://sheetgl.truncgil.com/documentation/filtering</loc>
-    <lastmod>2026-11-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sheetgl.truncgil.com/documentation/filtering" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://sheetgl.truncgil.com/documentation/filtering?lang=tr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sheetgl.truncgil.com/documentation/filtering" />
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://sheetgl.truncgil.com/documentation/excel-ux</loc>
-    <lastmod>2026-11-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sheetgl.truncgil.com/documentation/excel-ux" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://sheetgl.truncgil.com/documentation/excel-ux?lang=tr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sheetgl.truncgil.com/documentation/excel-ux" />
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://sheetgl.truncgil.com/documentation/batch-store</loc>
-    <lastmod>2026-11-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sheetgl.truncgil.com/documentation/batch-store" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://sheetgl.truncgil.com/documentation/batch-store?lang=tr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sheetgl.truncgil.com/documentation/batch-store" />
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://sheetgl.truncgil.com/documentation/toolbar-summary</loc>
-    <lastmod>2026-11-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sheetgl.truncgil.com/documentation/toolbar-summary" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://sheetgl.truncgil.com/documentation/toolbar-summary?lang=tr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sheetgl.truncgil.com/documentation/toolbar-summary" />
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://sheetgl.truncgil.com/documentation/theming-i18n</loc>
-    <lastmod>2026-11-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sheetgl.truncgil.com/documentation/theming-i18n" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://sheetgl.truncgil.com/documentation/theming-i18n?lang=tr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sheetgl.truncgil.com/documentation/theming-i18n" />
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://sheetgl.truncgil.com/documentation/column-groups-colors</loc>
-    <lastmod>2026-11-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sheetgl.truncgil.com/documentation/column-groups-colors" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://sheetgl.truncgil.com/documentation/column-groups-colors?lang=tr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sheetgl.truncgil.com/documentation/column-groups-colors" />
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
