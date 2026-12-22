@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import React from 'react';
-import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { render, screen, fireEvent, cleanup, act } from '@testing-library/react';
 import { LandingPage } from '../../src/LandingPage';
 import landingPageRaw from '../../src/LandingPage.tsx?raw';
 
@@ -20,9 +20,20 @@ const landingModules = import.meta.glob('../../src/landing/**/*.{ts,tsx}', {
 const MAX_MODULAR_LINES = 300;
 
 describe('LandingPage Modular Architecture & i18n', () => {
+  const originalScrollTo = window.scrollTo;
+  const originalScrollIntoView = Element.prototype.scrollIntoView;
+
   beforeEach(() => {
     window.scrollTo = vi.fn();
     Element.prototype.scrollIntoView = vi.fn();
+  });
+
+  afterEach(() => {
+    cleanup();
+    window.scrollTo = originalScrollTo;
+    Element.prototype.scrollIntoView = originalScrollIntoView;
+    vi.useRealTimers();
+    vi.restoreAllMocks();
   });
 
   const renderLanding = (overrides?: Partial<React.ComponentProps<typeof LandingPage>>) => {
@@ -41,7 +52,7 @@ describe('LandingPage Modular Architecture & i18n', () => {
     return props;
   };
 
-  it('renders English hero, GEO/AEO sections, comparison table, FAQ, and triggers header callbacks', () => {
+  it('renders English hero, GEO/AEO sections, comparison table, FAQ, and keyboard-accessible logo button', () => {
     const props = renderLanding({ lang: 'en', isDark: false });
 
     expect(screen.getByRole('heading', { level: 1 })).toBeDefined();
@@ -49,6 +60,9 @@ describe('LandingPage Modular Architecture & i18n', () => {
     expect(screen.getByText('Enterprise Architecture & Capabilities')).toBeDefined();
     expect(screen.getByText('Frequently Asked Questions')).toBeDefined();
     expect(screen.getByTestId('sheetgl-preview-grid')).toBeDefined();
+
+    fireEvent.click(screen.getByRole('button', { name: 'SheetGL Home' }));
+    expect(window.scrollTo).toHaveBeenCalledWith({ top: 0, behavior: 'smooth' });
 
     fireEvent.click(screen.getByTitle('Switch to Turkish'));
     expect(props.onToggleLang).toHaveBeenCalledTimes(1);
@@ -69,8 +83,9 @@ describe('LandingPage Modular Architecture & i18n', () => {
     expect(screen.getByRole('button', { name: 'Örnek Kullanım (TSX)' })).toBeDefined();
   });
 
-  it('switches CLI install tabs, copies command, and toggles TSX quick usage snippet', () => {
-    const writeText = vi.fn().mockResolvedValue(undefined);
+  it('switches CLI tabs, handles clipboard rejections & timer resets safely, and toggles TSX usage', () => {
+    vi.useFakeTimers();
+    const writeText = vi.fn().mockRejectedValue(new Error('Clipboard denied'));
     Object.assign(navigator, { clipboard: { writeText } });
 
     renderLanding({ lang: 'en', isDark: false });
@@ -83,6 +98,11 @@ describe('LandingPage Modular Architecture & i18n', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Copy' }));
     expect(writeText).toHaveBeenCalledWith('pnpm add sheetgl');
     expect(screen.getByRole('button', { name: 'Copied' })).toBeDefined();
+
+    act(() => {
+      vi.advanceTimersByTime(2100);
+    });
+    expect(screen.getByRole('button', { name: 'Copy' })).toBeDefined();
 
     const usageToggle = screen.getByRole('button', { name: 'Code Usage (TSX)' });
     fireEvent.click(usageToggle);

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { ColumnDef } from './datagrid';
 import { getLandingColors } from './landing/theme';
 import { LandingHeader } from './landing/components/LandingHeader';
@@ -10,7 +10,7 @@ import { LandingFooter } from './landing/components/LandingFooter';
 export interface LandingPageProps {
   isDark: boolean;
   lang: 'tr' | 'en';
-  demoData: any[];
+  demoData: Record<string, unknown>[];
   demoColumns: ColumnDef[];
   onOpenStudio: () => void;
   onOpenDocs: () => void;
@@ -34,13 +34,33 @@ export const LandingPage: React.FC<LandingPageProps> = ({
   );
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
   const [copiedCmdKey, setCopiedCmdKey] = useState<string | null>(null);
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const copyCommand = useCallback((key: string, text: string) => {
-    navigator.clipboard?.writeText(text);
+    try {
+      const writePromise = navigator.clipboard?.writeText(text);
+      if (writePromise && typeof writePromise.catch === 'function') {
+        writePromise.catch(() => {});
+      }
+    } catch {
+      // Ignore clipboard permission errors in restricted environments
+    }
+    if (copyTimerRef.current) {
+      clearTimeout(copyTimerRef.current);
+    }
     setCopiedCmdKey(key);
-    setTimeout(() => {
+    copyTimerRef.current = setTimeout(() => {
       setCopiedCmdKey((prev) => (prev === key ? null : prev));
+      copyTimerRef.current = null;
     }, 2000);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) {
+        clearTimeout(copyTimerRef.current);
+      }
+    };
   }, []);
 
   useEffect(() => {

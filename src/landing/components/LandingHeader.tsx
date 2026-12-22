@@ -81,46 +81,25 @@ export const LandingHeader: React.FC<LandingHeaderProps> = ({
         }}
       >
         {/* Brand Logo */}
-        <div
+        <button
+          type="button"
+          aria-label={isTR ? 'SheetGL Ana Sayfa' : 'SheetGL Home'}
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          style={{ display: 'flex', alignItems: 'center', gap: isMobile ? 8 : 10, cursor: 'pointer', flexShrink: 0 }}
+          style={{ display: 'flex', alignItems: 'center', gap: isMobile ? 8 : 10, cursor: 'pointer', flexShrink: 0, background: 'none', border: 'none', padding: 0, textAlign: 'left' }}
         >
           <SheetGLLogo size={isMobile ? 26 : 30} glow={true} />
           <div style={{ display: 'flex', alignItems: 'baseline', gap: isMobile ? 5 : 8 }}>
-            <span
-              style={{
-                fontSize: isMobile ? 19 : 22,
-                fontWeight: 900,
-                letterSpacing: '-0.035em',
-                color: colors.text,
-                fontFamily: "-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif",
-              }}
-            >
+            <span style={{ fontSize: isMobile ? 19 : 22, fontWeight: 900, letterSpacing: '-0.035em', color: colors.text, fontFamily: "-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" }}>
               Sheet
-              <span
-                style={{
-                  background: 'linear-gradient(110deg, #c4b5fd 0%, #a855f7 32%, #818cf8 68%, #38bdf8 100%)',
-                  WebkitBackgroundClip: 'text',
-                  WebkitTextFillColor: 'transparent',
-                }}
-              >
+              <span style={{ background: 'linear-gradient(110deg, #c4b5fd 0%, #a855f7 32%, #818cf8 68%, #38bdf8 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
                 GL
               </span>
             </span>
-            <span
-              style={{
-                fontSize: isMobile ? 11 : 12,
-                fontWeight: 600,
-                fontFamily: "'JetBrains Mono', monospace",
-                color: isDark ? '#38BDF8' : '#7C3AED',
-                letterSpacing: '-0.02em',
-                opacity: 0.92,
-              }}
-            >
+            <span style={{ fontSize: isMobile ? 11 : 12, fontWeight: 600, fontFamily: "'JetBrains Mono', monospace", color: isDark ? '#38BDF8' : '#7C3AED', letterSpacing: '-0.02em', opacity: 0.92 }}>
               v{SHEETGL_VERSION}
             </span>
           </div>
-        </div>
+        </button>
 
         {/* Desktop Nav */}
         {!isMobile && (

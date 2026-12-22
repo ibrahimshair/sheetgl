@@ -11,7 +11,7 @@ export interface LandingHeroProps {
   lang: LandingLang;
   isMobile: boolean;
   colors: LandingColors;
-  demoData: any[];
+  demoData: Record<string, unknown>[];
   demoColumns: ColumnDef[];
   copiedCmdKey: string | null;
   onCopyCommand: (key: string, text: string) => void;
