@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import React from 'react';
-import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import { DocsPortal } from '../../src/DocsPortal';
 
 vi.mock('../../src/docs/components/LiveDemoBox', () => ({
@@ -11,13 +11,25 @@ vi.mock('../../src/docs/components/LiveDemoBox', () => ({
 }));
 
 describe('DocsPortal Integration', () => {
+  const originalWindowScrollTo = window.scrollTo;
+  const originalElementScrollTo = Element.prototype.scrollTo;
+  const originalScrollIntoView = Element.prototype.scrollIntoView;
+
   beforeEach(() => {
     window.scrollTo = vi.fn();
     Element.prototype.scrollTo = vi.fn();
     Element.prototype.scrollIntoView = vi.fn();
   });
 
-  it('renders English documentation by default and triggers header callbacks', () => {
+  afterEach(() => {
+    cleanup();
+    window.scrollTo = originalWindowScrollTo;
+    Element.prototype.scrollTo = originalElementScrollTo;
+    Element.prototype.scrollIntoView = originalScrollIntoView;
+    vi.restoreAllMocks();
+  });
+
+  it('renders English documentation by default and triggers all header callbacks', () => {
     const onToggleLang = vi.fn();
     const onToggleTheme = vi.fn();
     const onSectionChange = vi.fn();
@@ -43,6 +55,15 @@ describe('DocsPortal Integration', () => {
 
     fireEvent.click(screen.getByTitle('Home'));
     expect(onOpenLanding).toHaveBeenCalledTimes(1);
+
+    fireEvent.click(screen.getByRole('button', { name: 'EN' }));
+    expect(onToggleLang).toHaveBeenCalledTimes(1);
+
+    fireEvent.click(screen.getByTitle('Toggle Theme'));
+    expect(onToggleTheme).toHaveBeenCalledTimes(1);
+
+    fireEvent.click(screen.getByRole('button', { name: /Full Demo/i }));
+    expect(onOpenStudio).toHaveBeenCalledTimes(1);
   });
 
   it('renders Turkish documentation when lang is "tr"', () => {

@@ -46,11 +46,16 @@ describe('GEO & SEO Static Assets', () => {
     expect(sitemapXmlRaw).toContain('hreflang="tr"');
   });
 
-  it('public/robots.txt allows AI/GEO crawlers and declares sitemap URL', () => {
+  it('public/robots.txt allows standard & AI/GEO crawlers and declares sitemap & llms.txt', () => {
+    expect(robotsTxtRaw).toContain('User-agent: *');
+    expect(robotsTxtRaw).toContain('Allow: /');
+    expect(robotsTxtRaw).toContain('User-agent: OAI-SearchBot');
     expect(robotsTxtRaw).toContain('User-agent: GPTBot');
     expect(robotsTxtRaw).toContain('User-agent: ClaudeBot');
     expect(robotsTxtRaw).toContain('User-agent: PerplexityBot');
+    expect(robotsTxtRaw).toContain('User-agent: Google-Extended');
     expect(robotsTxtRaw).toContain('Sitemap: https://sheetgl.truncgil.com/sitemap.xml');
+    expect(robotsTxtRaw).toContain('https://sheetgl.truncgil.com/llms.txt');
   });
 });
 
