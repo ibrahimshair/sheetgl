@@ -1,3 +1,5 @@
+import { SHEETGL_VERSION } from '../../datagrid/version';
+
 export interface DocSeoContext {
   sectionId: string;
   sectionTitle: string;
@@ -15,7 +17,8 @@ export function buildDocCanonicalUrl(
   baseUrl: string = DEFAULT_BASE_URL
 ): string {
   const cleanBase = baseUrl.replace(/\/+$/, '');
-  const path = sectionId ? `/documentation/${sectionId}` : '/documentation';
+  const cleanSection = sectionId.replace(/^\/+|\/+$/g, '');
+  const path = cleanSection ? `/documentation/${cleanSection}` : '/documentation';
   return lang === 'tr' ? `${cleanBase}${path}?lang=tr` : `${cleanBase}${path}`;
 }
 
@@ -42,7 +45,7 @@ export function buildDocJsonLd(ctx: DocSeoContext): Record<string, unknown> {
         about: {
           '@type': 'SoftwareApplication',
           name: 'SheetGL',
-          softwareVersion: '2.2.8',
+          softwareVersion: SHEETGL_VERSION,
         },
       },
       {
@@ -77,8 +80,8 @@ function setMetaContent(selector: string, content: string): void {
   if (el) el.setAttribute('content', content);
 }
 
-function setLinkHref(id: string, href: string): void {
-  const el = document.getElementById(id);
+function setLinkHref(id: string, fallbackSelector: string, href: string): void {
+  const el = document.getElementById(id) ?? document.querySelector(fallbackSelector);
   if (el) el.setAttribute('href', href);
 }
 
@@ -99,13 +102,14 @@ export function applyDocSeoMeta(ctx: DocSeoContext): void {
   setMetaContent('meta[property="og:description"]', ctx.description);
   setMetaContent('meta[property="og:url"]', canonicalUrl);
   setMetaContent('meta[property="og:locale"]', ctx.lang === 'tr' ? 'tr_TR' : 'en_US');
+  setMetaContent('meta[property="og:locale:alternate"]', ctx.lang === 'tr' ? 'en_US' : 'tr_TR');
   setMetaContent('meta[name="twitter:title"]', fullTitle);
   setMetaContent('meta[name="twitter:description"]', ctx.description);
 
-  setLinkHref('canonical-link', canonicalUrl);
-  setLinkHref('hreflang-en', enUrl);
-  setLinkHref('hreflang-tr', trUrl);
-  setLinkHref('hreflang-default', enUrl);
+  setLinkHref('canonical-link', 'link[rel="canonical"]', canonicalUrl);
+  setLinkHref('hreflang-en', 'link[rel="alternate"][hreflang="en"]', enUrl);
+  setLinkHref('hreflang-tr', 'link[rel="alternate"][hreflang="tr"]', trUrl);
+  setLinkHref('hreflang-default', 'link[rel="alternate"][hreflang="x-default"]', enUrl);
 
   let scriptEl = document.getElementById(DOC_JSONLD_SCRIPT_ID) as HTMLScriptElement | null;
   if (!scriptEl) {

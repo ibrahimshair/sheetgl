@@ -3,6 +3,7 @@ import { ColumnCategory, DocsPortalProps, DocSubItem, getDocThemeColors } from '
 import { buildDocSections } from './docs/sectionRegistry';
 import { DocsHeader } from './docs/components/DocsHeader';
 import { DocsSidebar } from './docs/components/DocsSidebar';
+import { applyDocSeoMeta, clearDocJsonLd } from './docs/utils/docSeoManager';
 
 export type { DocsPortalProps } from './docs/types';
 
@@ -193,6 +194,17 @@ export const DocsPortal: React.FC<DocsPortalProps> = ({
     visibleSections.find((s) => s.id === activeSectionId) ||
     visibleSections[0] ||
     sections[0];
+
+  useEffect(() => {
+    if (!activeSection) return;
+    applyDocSeoMeta({
+      sectionId: activeSection.id,
+      sectionTitle: isTR ? activeSection.titleTr : activeSection.titleEn,
+      description: isTR ? activeSection.subtitleTr : activeSection.subtitleEn,
+      lang,
+    });
+    return () => clearDocJsonLd();
+  }, [activeSection, isTR, lang]);
 
   const currentIdx = sections.findIndex((s) => s.id === activeSection.id);
   const prevSection = currentIdx > 0 ? sections[currentIdx - 1] : null;
