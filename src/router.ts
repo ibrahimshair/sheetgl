@@ -178,19 +178,21 @@ export function syncSeoMeta(route: RouteState, lang: 'tr' | 'en'): void {
 
   document.title = title;
 
-  const setMeta = (selector: string, attr: string, val: string) => {
-    const el = document.querySelector(selector);
+  const setMeta = (selector: string, attr: string, val: string, fallbackSelector?: string) => {
+    const el = document.querySelector(selector) ?? (fallbackSelector ? document.querySelector(fallbackSelector) : null);
     if (el) el.setAttribute(attr, val);
   };
 
   setMeta('meta[name="description"]', 'content', description);
-  setMeta('#og-title', 'content', title);
-  setMeta('#og-description', 'content', description);
-  setMeta('#og-url', 'content', fullUrl);
-  setMeta('#twitter-title', 'content', title);
-  setMeta('#twitter-description', 'content', description);
-  setMeta('#canonical-link', 'href', canonicalBase);
-  setMeta('#hreflang-en', 'href', canonicalBase);
-  setMeta('#hreflang-tr', 'href', `${canonicalBase}?lang=tr`);
-  setMeta('#hreflang-default', 'href', canonicalBase);
+  setMeta('#og-title', 'content', title, 'meta[property="og:title"]');
+  setMeta('#og-description', 'content', description, 'meta[property="og:description"]');
+  setMeta('#og-url', 'content', fullUrl, 'meta[property="og:url"]');
+  setMeta('meta[property="og:locale"]', 'content', isTR ? 'tr_TR' : 'en_US');
+  setMeta('meta[property="og:locale:alternate"]', 'content', isTR ? 'en_US' : 'tr_TR');
+  setMeta('#twitter-title', 'content', title, 'meta[name="twitter:title"]');
+  setMeta('#twitter-description', 'content', description, 'meta[name="twitter:description"]');
+  setMeta('#canonical-link', 'href', canonicalBase, 'link[rel="canonical"]');
+  setMeta('#hreflang-en', 'href', canonicalBase, 'link[rel="alternate"][hreflang="en"]');
+  setMeta('#hreflang-tr', 'href', `${canonicalBase}?lang=tr`, 'link[rel="alternate"][hreflang="tr"]');
+  setMeta('#hreflang-default', 'href', canonicalBase, 'link[rel="alternate"][hreflang="x-default"]');
 }
