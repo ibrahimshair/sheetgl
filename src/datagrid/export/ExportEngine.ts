@@ -1,6 +1,11 @@
 import { ColumnDef } from '../types/grid';
 import { IDataStore } from '../types/store';
 import { ColumnTypeRegistry } from '../columns/ColumnTypeRegistry';
+import {
+  buildExcelCellXml,
+  buildExcelWorkbookXml,
+  escapeXml as escapeXmlEntity,
+} from './excelXmlBuilder';
 
 export interface CsvExportOptions {
   filename?: string;
@@ -93,12 +98,7 @@ export class ExportEngine {
    * Escape XML entities for SpreadsheetML.
    */
   public static escapeXml(val: string): string {
-    return String(val ?? '')
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&apos;');
+    return escapeXmlEntity(val);
   }
 
   /**
@@ -113,7 +113,6 @@ export class ExportEngine {
     const exportCols = this.getExportableColumns(columns);
     const lines: string[] = [];
 
-    // Header row
     if (includeHeaders) {
       const headerLine = exportCols
         .map((c) => this.escapeCsvField(c.title || c.id, delimiter))
@@ -121,7 +120,6 @@ export class ExportEngine {
       lines.push(headerLine);
     }
 
-    // Data rows
     const rowCount = store.getRowCount();
     for (let r = 0; r < rowCount; r++) {
       const vRow = store.getViewRow(r);
@@ -174,7 +172,6 @@ export class ExportEngine {
     const exportCols = this.getExportableColumns(columns);
     const rowCount = store.getRowCount();
 
-    // Map column definitions to XML <Column ss:Width="..."/>
     const colXml = exportCols
       .map((c) => {
         const ptWidth = Math.max(40, Math.round((c.width || 100) * 0.75));
@@ -182,7 +179,6 @@ export class ExportEngine {
       })
       .join('\n');
 
-    // Header Row XML
     let headerRowXml = '';
     if (includeHeaders) {
       const cells = exportCols
@@ -194,111 +190,18 @@ export class ExportEngine {
       headerRowXml = `   <Row ss:Height="24">\n${cells}\n   </Row>\n`;
     }
 
-    // Data Rows XML
     const rowsXml: string[] = [];
     for (let r = 0; r < rowCount; r++) {
       const vRow = store.getViewRow(r);
       if (!vRow || vRow.type === 'group') continue;
 
-      const cells = exportCols.map((c) => {
-        const raw = vRow.data[c.id];
-        if (raw === null || raw === undefined || raw === '') {
-          return '    <Cell ss:StyleID="Default"><Data ss:Type="String"></Data></Cell>';
-        }
-
-        const type = (c.type || '').toLowerCase();
-        if (
-          (type === 'number' || type === 'currency' || type === 'percent' || type === 'progress') &&
-          typeof raw === 'number'
-        ) {
-          const styleId =
-            type === 'currency'
-              ? 'CurrencyStyle'
-              : type === 'percent'
-              ? 'PercentStyle'
-              : 'NumberStyle';
-          return `    <Cell ss:StyleID="${styleId}"><Data ss:Type="Number">${raw}</Data></Cell>`;
-        }
-
-        if (type === 'boolean' || type === 'switch' || typeof raw === 'boolean') {
-          return `    <Cell ss:StyleID="BooleanStyle"><Data ss:Type="Boolean">${raw ? 1 : 0}</Data></Cell>`;
-        }
-
-        if ((type === 'date' || type === 'datetime') && raw) {
-          try {
-            const dateObj = raw instanceof Date ? raw : new Date(raw);
-            if (!isNaN(dateObj.getTime())) {
-              const iso = dateObj.toISOString();
-              return `    <Cell ss:StyleID="DateStyle"><Data ss:Type="DateTime">${iso}</Data></Cell>`;
-            }
-          } catch {
-            // fallback to formatted string
-          }
-        }
-
-        // String representation
-        const formatted = this.getFormattedValue(c, raw);
-        return `    <Cell ss:StyleID="Default"><Data ss:Type="String">${this.escapeXml(formatted)}</Data></Cell>`;
-      });
-
+      const cells = exportCols.map((c) =>
+        buildExcelCellXml(c, vRow.data[c.id], (col, val) => this.getFormattedValue(col, val))
+      );
       rowsXml.push(`   <Row ss:Height="20">\n${cells.join('\n')}\n   </Row>`);
     }
 
-    return `<?xml version="1.0" encoding="utf-8"?>
-<?mso-application progid="Excel.Sheet"?>
-<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
- xmlns:o="urn:schemas-microsoft-com:office:office"
- xmlns:x="urn:schemas-microsoft-com:office:excel"
- xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"
- xmlns:html="http://www.w3.org/TR/REC-html40">
- <DocumentProperties xmlns="urn:schemas-microsoft-com:office:office">
-  <Author>${this.escapeXml(author)}</Author>
-  <Created>${new Date().toISOString()}</Created>
- </DocumentProperties>
- <Styles>
-  <Style ss:ID="Default" ss:Name="Normal">
-   <Alignment ss:Vertical="Center"/>
-   <Borders/>
-   <Font ss:FontName="Segoe UI" ss:Size="10" ss:Color="#1F2937"/>
-   <Interior/>
-   <NumberFormat/>
-   <Protection/>
-  </Style>
-  <Style ss:ID="HeaderStyle">
-   <Alignment ss:Horizontal="Left" ss:Vertical="Center"/>
-   <Borders>
-    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#D1D5DB"/>
-   </Borders>
-   <Font ss:FontName="Segoe UI" ss:Size="10" ss:Bold="1" ss:Color="#111827"/>
-   <Interior ss:Color="#F3F4F6" ss:Pattern="Solid"/>
-  </Style>
-  <Style ss:ID="NumberStyle">
-   <Alignment ss:Horizontal="Right" ss:Vertical="Center"/>
-   <NumberFormat ss:Format="#,##0.00"/>
-  </Style>
-  <Style ss:ID="CurrencyStyle">
-   <Alignment ss:Horizontal="Right" ss:Vertical="Center"/>
-   <NumberFormat ss:Format="#,##0.00"/>
-  </Style>
-  <Style ss:ID="PercentStyle">
-   <Alignment ss:Horizontal="Right" ss:Vertical="Center"/>
-   <NumberFormat ss:Format="0.0%"/>
-  </Style>
-  <Style ss:ID="DateStyle">
-   <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
-   <NumberFormat ss:Format="yyyy-mm-dd"/>
-  </Style>
-  <Style ss:ID="BooleanStyle">
-   <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
-  </Style>
- </Styles>
- <Worksheet ss:Name="${this.escapeXml(sheetName)}">
-  <Table>
-${colXml}
-${headerRowXml}${rowsXml.join('\n')}
-  </Table>
- </Worksheet>
-</Workbook>`;
+    return buildExcelWorkbookXml({ author, sheetName, colXml, headerRowXml, rowsXml });
   }
 
   /**
@@ -325,4 +228,3 @@ ${headerRowXml}${rowsXml.join('\n')}
     this.triggerDownload(blob, targetFilename);
   }
 }
-
